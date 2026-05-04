@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FAF8F5;
+  --foreground: #2A2A2A;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  @apply font-body antialiased;
+}
+
+.section-shell {
+  @apply px-5 py-20 md:px-8 md:py-28 lg:px-12;
+}
+
+.content-shell {
+  @apply mx-auto w-full max-w-7xl;
+}
+
+.soft-card {
+  @apply rounded-soft border border-ink/10 bg-white/60 shadow-card backdrop-blur-md dark:border-white/10 dark:bg-white/5;
+}
+
+.eyebrow {
+  @apply mb-3 text-sm uppercase tracking-[0.24em] text-ink/50 dark:text-white/50;
+}
+
+.section-title {
+  @apply font-heading text-4xl text-ink dark:text-white md:text-5xl;
+}
+
+.field-input {
+  @apply w-full rounded-2xl border border-ink/10 bg-white px-4 py-3 text-ink outline-none dark:border-white/10 dark:bg-white/5 dark:text-white;
+}
+
+.field-input:focus {
+  @apply border-sage;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-up.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.masonry-grid {
+  columns: 1;
+  column-gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .masonry-grid {
+    columns: 2;
+  }
+}
+
+@media (min-width: 1200px) {
+  .masonry-grid {
+    columns: 3;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}

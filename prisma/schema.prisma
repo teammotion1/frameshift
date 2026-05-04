@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model PortfolioItem {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  category    String
+  tags        String[]
+  thumbnail   String
+  videoUrl    String
+  description String
+  featured    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  price       String
+  order       Int      @default(0)
+}
+
+model ContactMessage {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  projectType String
+  message     String
+  createdAt   DateTime @default(now())
+}
+
+model SiteBlock {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  title     String
+  content   String
+  updatedAt DateTime @updatedAt
+}
+
+model SubtitleJob {
+  id         String   @id @default(cuid())
+  sourceUrl  String
+  style      String
+  fontFamily String
+  color      String
+  position   String
+  transcript Json
+  srtContent String?
+  vttContent String?
+  createdAt  DateTime @default(now())
+}
+
+model SiteSetting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+}
